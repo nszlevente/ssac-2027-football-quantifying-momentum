@@ -49,16 +49,17 @@ All generated artefacts are grouped by analysis family and processing stage.
 
 ### Individual-level outputs
 
-Individual outputs are separated by event family. The PDE analysis outputs are under `output/individual/pde/`. The PFE protagonist extractor writes its catalogue under `output/individual/pfe/`; PFE controls and analysis outputs are reserved for later pipeline stages.
+Individual outputs are separated by event family under `output/individual/pde/` and `output/individual/pfe/`. Set `MODE` to the corresponding event family in notebooks 08–12 to run that branch.
 
 - `output/individual/pde/catalogue/protagonists_raw.csv`: player/event records before final protagonist filtering
 - `output/individual/pde/catalogue/protagonists_master.csv`: final individual PDE event catalogue
 - `output/individual/pde/controls/controls_catalogue.csv`: player-level control windows
 - `output/individual/pde/controls/control_catalogue_with_metrics.csv`: metric-enriched player-level controls
 - `output/individual/pde/analysis/`: individual change, contagion, coverage, and mixed-effects model tables and figures
-- `output/individual/pfe/catalogue/protagonists_raw.csv`: PFE protagonists before any later filtering or metric enrichment
-- `output/individual/pfe/controls/`: reserved for PFE individual control outputs
-- `output/individual/pfe/analysis/`: reserved for PFE individual analysis outputs
+- `output/individual/pfe/catalogue/protagonists_raw.csv`: PFE protagonist records from the filtered event catalogue
+- `output/individual/pfe/catalogue/protagonists_master.csv`: PFE protagonists enriched with individual metrics
+- `output/individual/pfe/controls/`: PFE individual control catalogues
+- `output/individual/pfe/analysis/`: PFE contagion, coverage, individual-change, and mixed-effects results
 
 ## Output naming conventions
 

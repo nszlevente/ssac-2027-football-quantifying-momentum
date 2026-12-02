@@ -4,7 +4,7 @@ This repository contains the analysis pipeline for studying behavioural change f
 
 ## Repository contents
 
-The notebooks are organised into a standard event-level pipeline and a PDE-based individual-level pipeline. See [REPRODUCE.md](REPRODUCE.md) for the dependency-aware execution order.
+The notebooks are organised into event-level pipelines and individual-level event extraction and analysis. See [REPRODUCE.md](REPRODUCE.md) for the dependency-aware execution order.
 
 - `00_download_standard_data.ipynb`: Downloads and stores StatsBomb match data offline.
 - `01_detect_pde_events.ipynb`: Detects PDE events and creates raw and filtered catalogues.
@@ -12,13 +12,14 @@ The notebooks are organised into a standard event-level pipeline and a PDE-based
 - `03_calculate_behavioural_metrics.ipynb`: Calculates behavioural metrics before and after events.
 - `04_find_cross_match_controls.ipynb`: Finds cross-match control windows and calculates their metrics.
 - `05_detect_behavioural_change.ipynb`: Compares behavioural change before and after events and against controls.
-- `06_extract_individual_events.ipynb`: Extracts affected players and individual PDE events.
-- `07_calculate_individual_metrics.ipynb`: Calculates individual player behavioural metrics within event windows.
-- `08_find_individual_controls.ipynb`: Creates and enriches player-level controls for individual events.
-- `09_analyse_contagion.ipynb`: Analyses the spread of behavioural change between players.
-- `10_analyse_individual_change.ipynb`: Analyses individual performance and behavioural change.
-- `11_fit_mixed_effects_model.ipynb`: Fits mixed-effects statistical models for individual changes.
-- `12_analyse_severity.ipynb`: Analyses the severity and correlations of PDE event types.
+- `06_pde_extract_individual_events.ipynb`: Extracts affected players for individual PDE events.
+- `07_pfe_extract_individual_events.ipynb`: Extracts protagonists for individual PFEs, excluding team-level Let-Off events.
+- `08_calculate_individual_metrics.ipynb`: Calculates individual player behavioural metrics within event windows.
+- `09_find_individual_controls.ipynb`: Creates and enriches player-level controls for individual events.
+- `10_analyse_contagion.ipynb`: Analyses the spread of behavioural change between players.
+- `11_analyse_individual_change.ipynb`: Analyses individual performance and behavioural change.
+- `12_fit_mixed_effects_model.ipynb`: Fits mixed-effects statistical models for individual changes.
+- `13_analyse_severity.ipynb`: Analyses the severity and correlations of PDE event types.
 
 ## Data source and usage
 
@@ -48,14 +49,16 @@ All generated artefacts are grouped by analysis family and processing stage.
 
 ### Individual-level outputs
 
-Individual outputs are separated by event family. The current individual pipeline writes its PDE results under `output/individual/pde/`; the matching `output/individual/pfe/` structure is reserved for the PFE individual pipeline.
+Individual outputs are separated by event family. The PDE analysis outputs are under `output/individual/pde/`. The PFE protagonist extractor writes its catalogue under `output/individual/pfe/`; PFE controls and analysis outputs are reserved for later pipeline stages.
 
 - `output/individual/pde/catalogue/protagonists_raw.csv`: player/event records before final protagonist filtering
 - `output/individual/pde/catalogue/protagonists_master.csv`: final individual PDE event catalogue
 - `output/individual/pde/controls/controls_catalogue.csv`: player-level control windows
 - `output/individual/pde/controls/control_catalogue_with_metrics.csv`: metric-enriched player-level controls
 - `output/individual/pde/analysis/`: individual change, contagion, coverage, and mixed-effects model tables and figures
-- `output/individual/pfe/{catalogue,controls,analysis}/`: reserved for PFE individual outputs
+- `output/individual/pfe/catalogue/protagonists_raw.csv`: PFE protagonists before any later filtering or metric enrichment
+- `output/individual/pfe/controls/`: reserved for PFE individual control outputs
+- `output/individual/pfe/analysis/`: reserved for PFE individual analysis outputs
 
 ## Output naming conventions
 

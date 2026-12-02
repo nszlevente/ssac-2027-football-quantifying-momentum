@@ -38,7 +38,7 @@ Run this branch first if individual-level analyses are required:
 3. `04_find_cross_match_controls.ipynb` with `MODE = 'PDE'`
 4. `05_detect_behavioural_change.ipynb` with `MODE = 'PDE'`
 
-The PDE branch must finish through notebook `05` before starting the individual branch. Notebook `12_analyse_severity.ipynb` depends on the PDE metric and control outputs, so it should be run after notebook `04` and before or after the individual branch.
+The PDE branch must finish through notebook `05` before starting the individual PDE branch. Notebook `13_analyse_severity.ipynb` depends on the PDE metric and control outputs, so it should be run after notebook `04` and before or after the individual branch.
 
 ### PFE branch
 
@@ -48,17 +48,20 @@ Run this branch independently after the common preparation:
 2. `03_calculate_behavioural_metrics.ipynb` with `MODE = 'PFE'`
 3. `04_find_cross_match_controls.ipynb` with `MODE = 'PFE'`
 4. `05_detect_behavioural_change.ipynb` with `MODE = 'PFE'`
+5. `07_pfe_extract_individual_events.ipynb` to extract PFE protagonists after the filtered PFE catalogue has been created
 
 ### Individual branch
 
 Run only after the PDE branch has produced the standard PDE catalogues and metric-enriched outputs:
 
-1. `06_extract_individual_events.ipynb`
-2. `07_calculate_individual_metrics.ipynb`
-3. `08_find_individual_controls.ipynb`
-4. `09_analyse_contagion.ipynb`
-5. `10_analyse_individual_change.ipynb`
-6. `11_fit_mixed_effects_model.ipynb`
+1. `06_pde_extract_individual_events.ipynb`
+2. `08_calculate_individual_metrics.ipynb`
+3. `09_find_individual_controls.ipynb`
+4. `10_analyse_contagion.ipynb`
+5. `11_analyse_individual_change.ipynb`
+6. `12_fit_mixed_effects_model.ipynb`
+
+The PFE branch currently includes protagonist extraction only; individual PFE metrics, controls, and downstream analyses are not yet part of the reproduction sequence.
 
 ## 4. Expected outputs
 
@@ -73,7 +76,8 @@ The pipeline writes derived tables and figures under `output/`:
 - `output/individual/pde/catalogue/`: raw and final individual PDE protagonist catalogues
 - `output/individual/pde/controls/`: individual PDE control catalogues before and after metric enrichment
 - `output/individual/pde/analysis/`: PDE contagion, coverage, individual-change, and mixed-effects results
-- `output/individual/pfe/{catalogue,controls,analysis}/`: reserved for the forthcoming individual PFE pipeline
+- `output/individual/pfe/catalogue/protagonists_raw.csv`: extracted PFE protagonist records
+- `output/individual/pfe/controls/` and `output/individual/pfe/analysis/`: reserved for later individual PFE stages
 
 The output tables use the following conventions:
 

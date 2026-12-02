@@ -48,13 +48,14 @@ All generated artefacts are grouped by analysis family and processing stage.
 
 ### Individual-level outputs
 
-This branch must be run after the standard PDE event-level branch has produced the required PDE catalogues and metrics.
+Individual outputs are separated by event family. The current individual pipeline writes its PDE results under `output/individual/pde/`; the matching `output/individual/pfe/` structure is reserved for the PFE individual pipeline.
 
-- `output/individual/catalogue/protagonists_raw.csv`: player/event records before final protagonist filtering
-- `output/individual/catalogue/protagonists_master.csv`: final individual PDE event catalogue
-- `output/individual/controls/controls_catalogue.csv`: player-level control windows
-- `output/individual/controls/control_catalogue_with_metrics.csv`: metric-enriched player-level controls
-- `output/individual/analysis/`: individual change, contagion, coverage, and mixed-effects model tables and figures
+- `output/individual/pde/catalogue/protagonists_raw.csv`: player/event records before final protagonist filtering
+- `output/individual/pde/catalogue/protagonists_master.csv`: final individual PDE event catalogue
+- `output/individual/pde/controls/controls_catalogue.csv`: player-level control windows
+- `output/individual/pde/controls/control_catalogue_with_metrics.csv`: metric-enriched player-level controls
+- `output/individual/pde/analysis/`: individual change, contagion, coverage, and mixed-effects model tables and figures
+- `output/individual/pfe/{catalogue,controls,analysis}/`: reserved for PFE individual outputs
 
 ## Output naming conventions
 

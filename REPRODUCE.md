@@ -70,9 +70,10 @@ The pipeline writes derived tables and figures under `output/`:
 - `output/pfe/catalogue/`: raw, filtered, and metric-enriched PFE event tables
 - `output/pfe/controls/`: PFE cross-match controls and metric-enriched controls
 - `output/pfe/analysis/`: PFE behavioural-change figures
-- `output/individual/catalogue/`: raw and final individual protagonist catalogues
-- `output/individual/controls/`: individual control catalogues before and after metric enrichment
-- `output/individual/analysis/`: contagion, coverage, individual-change, and mixed-effects results
+- `output/individual/pde/catalogue/`: raw and final individual PDE protagonist catalogues
+- `output/individual/pde/controls/`: individual PDE control catalogues before and after metric enrichment
+- `output/individual/pde/analysis/`: PDE contagion, coverage, individual-change, and mixed-effects results
+- `output/individual/pfe/{catalogue,controls,analysis}/`: reserved for the forthcoming individual PFE pipeline
 
 The output tables use the following conventions:
 

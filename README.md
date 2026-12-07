@@ -20,6 +20,8 @@ The notebooks are organised into event-level pipelines and individual-level even
 - `11_analyse_individual_change.ipynb`: Analyses individual performance and behavioural change.
 - `12_fit_mixed_effects_model.ipynb`: Fits mixed-effects statistical models for individual changes.
 - `13_analyse_severity.ipynb`: Analyses the severity and correlations of PDE event types.
+- `14_analyse_event_sequences.ipynb`: Tests whether consecutive PDE/PFE events for the same team have compounding or cancelling effects on behavioural momentum, using team-isolated event baselines.
+- `15_analyse_event_sequence_controls.ipynb`: Compares event sequences with one nearest cross-match first-event-only control using paired Wilcoxon tests and rank-biserial effect sizes.
 
 ## Data source and usage
 
@@ -46,6 +48,15 @@ All generated artefacts are grouped by analysis family and processing stage.
 - `output/pfe/controls/controls.csv`: cross-match control windows matched to PFE events
 - `output/pfe/controls/controls_with_metrics.csv`: metric-enriched PFE control windows
 - `output/pfe/analysis/`: PFE behavioural-change figures
+
+### Event sequence outputs
+
+- `output/sequence/analysis/`: sequence metrics, composite and metric-specific tests, heatmaps, and matched control results
+- `output/sequence/analysis/team_isolated_event_baseline.csv`: metric-enriched PDE/PFE events with no same-team psychological event within five minutes in the same half
+- `output/sequence/analysis/team_isolated_baseline_counts.csv`: team-isolated baseline event counts by family and type
+- `output/sequence/analysis/event_sequence_control_heatmap.png`: paired rank-biserial effects versus cross-match first-event-only controls
+- `output/sequence/analysis/event_sequence_control_windows.csv`: selected first-event-only control events from other matches
+- `output/sequence/analysis/event_sequence_control_metric_tests.csv`: metric-level paired Wilcoxon tests and rank-biserial effects
 
 ### Individual-level outputs
 

@@ -55,6 +55,22 @@ Run this branch independently after the common preparation:
 9. `11_analyse_individual_change.ipynb` with `MODE = 'PFE'`
 10. `12_fit_mixed_effects_model.ipynb` with `MODE = 'PFE'`
 
+### Event sequence analysis
+
+Run after both raw event catalogues and the offline match data have been created:
+
+1. `14_analyse_event_sequences.ipynb`
+
+The notebook pairs consecutive PDE/PFE events for the same affected team within the same match and half. Its additive expectation is estimated from raw PDE/PFE events that have no other event for that team within five minutes, regardless of event family, and have complete within-half metric windows. Events for the opposing team do not disqualify an event. It writes the metric-enriched baseline and type counts, sequence metrics, tests, and heatmaps to `output/sequence/analysis/`.
+
+### Event sequence controls
+
+Run after notebook `14_analyse_event_sequences.ipynb`:
+
+1. `15_analyse_event_sequence_controls.ipynb`
+
+The notebook matches each sequence to one nearest first-event-only control from another match, requiring the same first-event family and type, period, score difference, and a start time within 15 minutes. A control has no later target-team PDE/PFE through the matched follow-up window. It compares each sequence with its control using paired Wilcoxon signed-rank tests and rank-biserial effect sizes, with FDR correction across metric and composite tests. Since a match can contribute multiple sequences and controls may be reused, the test does not model match-level clustering; interpret p-values as exploratory. It writes matched controls, contrasts, tests, and a heatmap to `output/sequence/analysis/`.
+
 ### Individual PDE branch
 
 Run only after the PDE branch has produced the standard PDE catalogues and metric-enriched outputs:
@@ -76,6 +92,7 @@ The pipeline writes derived tables and figures under `output/`:
 - `output/pfe/catalogue/`: raw, filtered, and metric-enriched PFE event tables
 - `output/pfe/controls/`: PFE cross-match controls and metric-enriched controls
 - `output/pfe/analysis/`: PFE behavioural-change figures
+- `output/sequence/analysis/`: event-sequence metric tables, statistical tests, and figures
 - `output/individual/pde/catalogue/`: raw and final individual PDE protagonist catalogues
 - `output/individual/pde/controls/`: individual PDE control catalogues before and after metric enrichment
 - `output/individual/pde/analysis/`: PDE contagion, coverage, individual-change, and mixed-effects results

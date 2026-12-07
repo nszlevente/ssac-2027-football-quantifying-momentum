@@ -1,0 +1,3 @@
+﻿sequence_effect,n_sequences,n_matches,adjusted_mean,ci_lower,ci_upper,p_value_one_sided,status,p_value_fdr
+Same-direction compounding,3602,1115,0.024710717987387422,0.006630157677830935,0.04279127829694391,0.003717723138779258,ok,0.007435446277558516
+Opposing-direction cancellation,3149,1085,-0.33444211302062,-0.347853764752429,-0.32103046128881096,1.0,ok,1.0
